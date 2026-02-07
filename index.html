@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will you be my Valentine?</title>
+  <style>
+    :root{
+      --bg1:#ffd6e8;
+      --bg2:#fff0f7;
+      --card:#ffffffcc;
+      --text:#1f1f1f;
+      --pink:#ff3b7a;
+      --pink2:#ff6fa1;
+      --shadow: 0 18px 50px rgba(0,0,0,.12);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+      background: radial-gradient(1200px 800px at 30% 20%, var(--bg2), transparent 60%),
+                  radial-gradient(1100px 800px at 70% 80%, #ffe3ef, transparent 60%),
+                  linear-gradient(135deg, var(--bg1), #f7c7ff);
+      padding:24px;
+    }
+    .wrap{ width:min(680px, 92vw); }
+    .card{
+      background:var(--card);
+      backdrop-filter: blur(10px);
+      border:1px solid rgba(255,255,255,.6);
+      border-radius:18px;
+      box-shadow:var(--shadow);
+      padding:34px 28px;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    /* simple cute face */
+    .kitty{
+      width:92px;height:92px;margin:0 auto 12px;
+      border-radius:50%;
+      background:#ffcc9c;
+      position:relative;
+      box-shadow: 0 10px 22px rgba(0,0,0,.10);
+    }
+    .ear{position:absolute;top:-10px;width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-bottom:26px solid #ffb57c;}
+    .ear.left{left:8px;transform:rotate(-10deg)}
+    .ear.right{right:8px;transform:rotate(10deg)}
+    .eye{position:absolute;top:36px;width:10px;height:10px;background:#222;border-radius:50%}
+    .eye.left{left:28px}
+    .eye.right{right:28px}
+    .nose{position:absolute;top:50px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:10px solid #ff4d6d}
+    .heart{
+      position:absolute;top:-12px;right:-6px;width:26px;height:26px;background:var(--pink);
+      transform:rotate(45deg);border-radius:6px;
+    }
+    .heart::before,.heart::after{content:"";position:absolute;width:26px;height:26px;background:var(--pink);border-radius:50%}
+    .heart::before{left:-13px;top:0}
+    .heart::after{left:0;top:-13px}
+
+    h1{
+      margin:10px 0 6px;
+      font-size: clamp(22px, 3.6vw, 34px);
+      font-weight:800;
+      letter-spacing:-.02em;
+      text-transform: lowercase;
+    }
+    .sub{ margin:0 0 18px; opacity:.72; font-size:14px; }
+
+    .btnArea{
+      position:relative;
+      height:86px;              /* playground for the No button */
+      margin-top:10px;
+    }
+
+    button{
+      border:0;
+      padding:12px 22px;
+      border-radius:999px;
+      font-weight:700;
+      font-size:15px;
+      cursor:pointer;
+      transition: transform .12s ease, filter .12s ease;
+      min-width:120px;
+      user-select:none;
+    }
+
+    #yes{
+      position:absolute;
+      left:50%;
+      transform:translateX(-120px);
+      color:#fff;
+      background: linear-gradient(135deg, var(--pink), var(--pink2));
+      box-shadow: 0 12px 28px rgba(255, 59, 122, .35);
+    }
+    #yes:hover{ transform: translateX(-120px) translateY(-1px); filter:brightness(1.03); }
+    #yes:active{ transform: translateX(-120px) translateY(1px) scale(.99); }
+
+    #no{
+      position:absolute;
+      left:50%;
+      transform:translateX(30px);
+      background:#e9e9ef;
+      color:#333;
+      box-shadow:none;
+      cursor: pointer; /* make it feel clickable… but it’ll run 😈 */
+      transition: left .12s ease, top .12s ease, transform .12s ease;
+    }
+
+    .msg{
+      margin-top:10px;
+      font-size:15px;
+      opacity:.75;
+      min-height:22px;
+    }
+    .big{
+      margin-top:18px;
+      display:none;
+      padding:14px 16px;
+      border-radius:14px;
+      background: rgba(255,255,255,.65);
+      border: 1px solid rgba(255,255,255,.7);
+    }
+    .big strong{ color:var(--pink); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" id="card">
+      <div class="kitty" aria-hidden="true">
+        <div class="ear left"></div><div class="ear right"></div>
+        <div class="heart"></div>
+        <div class="eye left"></div><div class="eye right"></div>
+        <div class="nose"></div>
+      </div>
+
+      <h1><span id="name">tau</span> will you be my valentine?</h1>
+      <p class="sub">say yes, be iconic 💘</p>
+
+      <div class="btnArea" id="btnArea">
+        <button id="yes" type="button">Yes</button>
+        <button id="no" type="button">No</button>
+      </div>
+
+      <div class="msg" id="msg">“No” seems a bit shy 😈</div>
+
+      <div class="big" id="big">
+        <div style="font-size:18px; font-weight:800; margin-bottom:6px;">YAYYYYY 💘</div>
+        <div>Okay <strong>Tau</strong>, it’s official. You’re my Valentine 🫶</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yes");
+    const noBtn  = document.getElementById("no");
+    const msg    = document.getElementById("msg");
+    const big    = document.getElementById("big");
+    const area   = document.getElementById("btnArea");
+
+    // YES works
+    yesBtn.addEventListener("click", () => {
+      msg.textContent = "Locked in ✅ best decision tbh 😌💅";
+      big.style.display = "block";
+      yesBtn.textContent = "Locked in ✅";
+      yesBtn.disabled = true;
+      yesBtn.style.cursor = "default";
+    });
+
+    // NO runs away
+    function moveNo() {
+      const areaRect = area.getBoundingClientRect();
+      const btnRect  = noBtn.getBoundingClientRect();
+
+      const padding = 6;
+      const maxX = areaRect.width  - btnRect.width  - padding;
+      const maxY = areaRect.height - btnRect.height - padding;
+
+      const x = Math.max(padding, Math.floor(Math.random() * maxX));
+      const y = Math.max(padding, Math.floor(Math.random() * maxY));
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top  = y + "px";
+      noBtn.style.transform = "none";
+    }
+
+    // trigger on hover + when they try to click/tap
+    noBtn.addEventListener("mouseenter", moveNo);
+    noBtn.addEventListener("mousedown", (e) => { e.preventDefault(); moveNo(); });
+    noBtn.addEventListener("touchstart", (e) => { e.preventDefault(); moveNo(); }, {passive:false});
+
+    // place it nicely first time (center-right like screenshot)
+    window.addEventListener("load", () => {
+      // Keep initial in the right-ish zone
+      noBtn.style.top = "24px";
+    });
+  </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
